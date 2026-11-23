@@ -1,3 +1,8 @@
+
+from pathlib import Path as _Path
+import os as _os
+BENCH_ROOT = next(p for p in _Path(__file__).resolve().parents if (p / "imes.json").exists())
+CONT_WORK = _Path(_os.environ.get("CONT_WORK") or (BENCH_ROOT / "cont" / "work"))
 # Analyze mode-specific A/C/B contest (M/J/T), with mode reachability.
 # Usage: python contest_analyze_modes.py <M|J|T>
 import sys
@@ -5,8 +10,8 @@ import random
 from collections import defaultdict
 from pathlib import Path
 
-C = Path(r"F:\work\IME\ms-anatomy\corpus")
-O = Path(r"F:\work\IME\ms-anatomy\contest")
+C = CONT_WORK / "corpus"
+O = CONT_WORK / "contest"
 MODE = sys.argv[1].upper()
 
 

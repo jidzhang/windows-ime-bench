@@ -2,9 +2,14 @@
 NO measurement commits. Prints per-pair selection result.
 Pairs: single-ctx-word entries from cont_pairs_v2 with sweep rank 2.
 """
+
+from pathlib import Path as _Path
+import os as _os
+BENCH_ROOT = next(p for p in _Path(__file__).resolve().parents if (p / "imes.json").exists())
+CONT_WORK = _Path(_os.environ.get("CONT_WORK") or (BENCH_ROOT / "cont" / "work"))
 import io, sys, time, json
 
-BENCH = r"Z:\dev\IME\windows-ime-bench\engine\rime-schema-compare"
+BENCH = str(BENCH_ROOT) + r"\engine\rime-schema-compare"
 sys.path.insert(0, BENCH + r"\src")
 sys.path.insert(0, BENCH + r"\scripts")
 
@@ -21,9 +26,9 @@ def _safe(cmd):
 
 H._run_powershell = _safe
 
-CORPUS = r"F:\work\IME\ms-anatomy\corpus\cont_pairs_v2.tsv"
+CORPUS = str(CONT_WORK / "corpus" / "cont_pairs_v2.tsv")
 sweep = {}
-for line in io.open(r"F:\work\IME\ms-anatomy\corpus\sweep_targets_mq.tsv", encoding="utf-8").read().splitlines()[1:]:
+for line in io.open(str(CONT_WORK / "corpus" / "sweep_targets_mq.tsv"), encoding="utf-8").read().splitlines()[1:]:
     p = line.split("\t")
     if len(p) >= 4:
         sweep[p[0]] = (p[2], p[3])
@@ -41,7 +46,7 @@ for line in io.open(CORPUS, encoding="utf-8").read().splitlines()[1:]:
 ime = "moqi_pinyin"
 h = WindowsPinyinImeHarness()
 h.start()
-extra = json.load(open(r"Z:\dev\IME\windows-ime-bench\imes.json", encoding="utf-8"))
+extra = json.load(open(str(BENCH_ROOT) + r"\imes.json", encoding="utf-8"))
 sw = WindowsImeSwitcher(extra_profiles=extra)
 sw.activate_profile(ime, focus_callback=h.focus_host)
 h.self_check()

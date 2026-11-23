@@ -1,3 +1,8 @@
+
+from pathlib import Path as _Path
+import os as _os
+BENCH_ROOT = next(p for p in _Path(__file__).resolve().parents if (p / "imes.json").exists())
+CONT_WORK = _Path(_os.environ.get("CONT_WORK") or (BENCH_ROOT / "cont" / "work"))
 # Orchestrate multi-mode A/C/B runs: reset + 4 rounds x 2 IMEs x 3 arms.
 # Usage: python run_modes.py <mode> [rounds]
 # Modes: M (mixed), J (all initials), T (neighbor typo). F is already done.
@@ -6,11 +11,11 @@ import sys
 import time
 from pathlib import Path
 
-PY = r"C:\Program Files\Python313\python.exe"
-RUNNER = r"F:\work\IME\ms-anatomy\contest_runner_modes.py"
-CORPUS = r"F:\work\IME\ms-anatomy\corpus\cont_pairs_v2.tsv"
-RESET = r"F:\work\IME\ms-anatomy\light-reset.cmd"
-OUT = Path(r"F:\work\IME\ms-anatomy\contest")
+PY = sys.executable
+RUNNER = str(BENCH_ROOT / "cont" / "scripts" / "contest_runner_modes.py")
+CORPUS = str(CONT_WORK / "corpus" / "cont_pairs_v2.tsv")
+RESET = str(BENCH_ROOT / "cont" / "scripts" / "light-reset.cmd")
+OUT = CONT_WORK / "contest"
 
 mode = sys.argv[1].upper()
 rounds = int(sys.argv[2]) if len(sys.argv) > 2 else 4

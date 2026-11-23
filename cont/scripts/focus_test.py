@@ -1,3 +1,6 @@
+
+from pathlib import Path as _Path
+BENCH_ROOT = next(p for p in _Path(__file__).resolve().parents if (p / "imes.json").exists())
 # Force-focus test for the bench harness (AttachThreadInput trick).
 import ctypes
 import sys
@@ -5,7 +8,7 @@ import time
 import json
 from ctypes import wintypes
 
-BENCH = r"Z:\dev\IME\windows-ime-bench\engine\rime-schema-compare"
+BENCH = str(BENCH_ROOT) + r"\engine\rime-schema-compare"
 sys.path.insert(0, BENCH + r"\src")
 sys.path.insert(0, BENCH + r"\scripts")
 
@@ -44,7 +47,7 @@ def force_fg(hwnd):
 
 
 def main():
-    extra = json.load(open(r"Z:\dev\IME\windows-ime-bench\imes.json", encoding="utf-8"))
+    extra = json.load(open(str(BENCH_ROOT) + r"\imes.json", encoding="utf-8"))
     sw = WindowsImeSwitcher(extra_profiles=extra)
     h = WindowsPinyinImeHarness()
     h.start()

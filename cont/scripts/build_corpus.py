@@ -1,9 +1,14 @@
+
+from pathlib import Path as _Path
+import os as _os
+BENCH_ROOT = next(p for p in _Path(__file__).resolve().parents if (p / "imes.json").exists())
+CONT_WORK = _Path(_os.environ.get("CONT_WORK") or (BENCH_ROOT / "cont" / "work"))
 # Build cont_pairs_v2: filter contexts by stable context words, add 20% controls.
 import io
 from collections import defaultdict
 from pathlib import Path
 
-C = Path(r"F:\work\IME\ms-anatomy\corpus")
+C = CONT_WORK / "corpus"
 NEUTRAL = ["我们", "这个", "今天", "可以", "没有", "一个", "现在", "因为", "所以", "但是", "如果", "已经"]
 
 
@@ -79,7 +84,7 @@ def main():
                      r[6], r[7], "CTRL:" + r[8]])
     # compute pinyin for controls
     import sys
-    BENCH = r"Z:\dev\IME\windows-ime-bench\engine\rime-schema-compare"
+    BENCH = str(BENCH_ROOT) + r"\engine\rime-schema-compare"
     sys.path.insert(0, BENCH + r"\src")
     from rime_schema_compare.text_pipeline import sentence_to_continuous_pinyin
     for r in ctrl:

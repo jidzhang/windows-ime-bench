@@ -1,3 +1,8 @@
+
+from pathlib import Path as _Path
+import os as _os
+BENCH_ROOT = next(p for p in _Path(__file__).resolve().parents if (p / "imes.json").exists())
+CONT_WORK = _Path(_os.environ.get("CONT_WORK") or (BENCH_ROOT / "cont" / "work"))
 # MS Pinyin anatomy driver (E1-E4), built on the bench harness.
 # Selects candidates by arrow-down count + space; committed text reveals rank.
 # Usage: python anatomy.py <ime_key> <e1|e2|e3|e4>
@@ -7,7 +12,7 @@ import json
 import hashlib
 from pathlib import Path
 
-sys.path.insert(0, r"Z:\dev\IME\windows-ime-bench\engine\rime-schema-compare\src")
+sys.path.insert(0, str(BENCH_ROOT) + r"\engine\rime-schema-compare\src")
 
 import rime_schema_compare.ms_pinyin_harness as H
 from rime_schema_compare.ms_pinyin_harness import WindowsImeSwitcher, WindowsPinyinImeHarness
@@ -25,9 +30,9 @@ def _safe(cmd):
 H._run_powershell = _safe
 
 VK_DOWN = 0x28
-IM_DIR = Path(r"C:\Users\TEST\AppData\Roaming\Microsoft\InputMethod")
+IM_DIR = Path(_os.environ["APPDATA"]) / "Microsoft" / "InputMethod"
 
-extra = json.load(open(r"Z:\dev\IME\windows-ime-bench\imes.json", encoding="utf-8"))
+extra = json.load(open(str(BENCH_ROOT) + r"\imes.json", encoding="utf-8"))
 switcher = WindowsImeSwitcher(extra_profiles=extra)
 harness = WindowsPinyinImeHarness(commit_delay_s=0.30 if _IME in ("wechat_pinyin", "ximeyao_pinyin") else 0.15)
 

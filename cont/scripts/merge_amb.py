@@ -1,8 +1,13 @@
+
+from pathlib import Path as _Path
+import os as _os
+BENCH_ROOT = next(p for p in _Path(__file__).resolve().parents if (p / "imes.json").exists())
+CONT_WORK = _Path(_os.environ.get("CONT_WORK") or (BENCH_ROOT / "cont" / "work"))
 # Merge MS black-box and Moqi white-box ambiguity lists into one target set.
 import io
 from pathlib import Path
 
-C = Path(r"F:\work\IME\ms-anatomy\corpus")
+C = CONT_WORK / "corpus"
 ms = {}
 with (C / "rank1v_microsoft_pinyin.tsv").open(encoding="utf-8") as f:
     next(f)

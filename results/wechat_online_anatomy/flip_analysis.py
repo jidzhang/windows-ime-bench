@@ -1,14 +1,17 @@
 """Analyze online-vs-offline flips for WeChat IME on zhihu120 (archived data).
 
 online = results/run/online2 (20261025T100641Z, 85/120)
-offline = D: copy run/offline_wechat (20261026T015230Z, 43/120)
-Output: flip table + bucket stats -> F:\\work\\IME\\wechat-anatomy\\flip_report.txt
+offline = results/run/offline_wechat (20261026T015230Z, 43/120)
+Output: flip table + bucket stats -> flip_report.txt next to this script
 """
 import csv, io, sys
+from pathlib import Path as _Path
 
-ON = r"Z:\dev\IME\windows-ime-bench\results\run\online2\sentences\benchmark_wechat_pinyin_zhihu120_20261025T100641Z.csv"
-OFF = r"D:\work\github\IME\windows-ime-bench\results\run\offline_wechat\sentences\benchmark_wechat_pinyin_zhihu120_20261026T015230Z.csv"
-OUT = r"F:\work\IME\wechat-anatomy\flip_report.txt"
+BENCH_ROOT = next(p for p in _Path(__file__).resolve().parents if (p / "imes.json").exists())
+
+ON = str(BENCH_ROOT) + r"\results\run\online2\sentences\benchmark_wechat_pinyin_zhihu120_20261025T100641Z.csv"
+OFF = str(BENCH_ROOT) + r"\results\run\offline_wechat\sentences\benchmark_wechat_pinyin_zhihu120_20261026T015230Z.csv"
+OUT = str(_Path(__file__).resolve().parent / "flip_report.txt")
 
 def load(path):
     rows = {}

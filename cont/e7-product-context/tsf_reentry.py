@@ -1,9 +1,12 @@
 """Re-entry test on the LIVE daemon state (taught 6 pairs, no pollution):
 commit ctx word -> type target code -> Space -> does top-1 equal gold?
 """
+
+from pathlib import Path as _Path
+BENCH_ROOT = next(p for p in _Path(__file__).resolve().parents if (p / "imes.json").exists())
 import io, sys, time, json
 
-BENCH = r"Z:\dev\IME\windows-ime-bench\engine\rime-schema-compare"
+BENCH = str(BENCH_ROOT) + r"\engine\rime-schema-compare"
 sys.path.insert(0, BENCH + r"\src")
 sys.path.insert(0, BENCH + r"\scripts")
 
@@ -30,7 +33,7 @@ pairs = [("三口", "sankou", "候补", "houbu"),
 
 h = WindowsPinyinImeHarness()
 h.start()
-extra = json.load(open(r"Z:\dev\IME\windows-ime-bench\imes.json", encoding="utf-8"))
+extra = json.load(open(str(BENCH_ROOT) + r"\imes.json", encoding="utf-8"))
 sw = WindowsImeSwitcher(extra_profiles=extra)
 sw.activate_profile("moqi_pinyin", focus_callback=h.focus_host)
 h.self_check()

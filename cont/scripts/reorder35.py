@@ -1,7 +1,11 @@
 # Reorder sections in 35 plan: move inserted §十一/§十二 after §十, restore §七.
+# One-shot migration helper; already applied. Usage: python reorder35.py <35-plan.md>
 import io
+import sys
 
-p = r"Z:\dev\IME\MoqiIME\35-方案-续打对标测试方案-2026-11-04.md"
+if len(sys.argv) < 2:
+    sys.exit("usage: python reorder35.py <path to 35-plan markdown>")
+p = sys.argv[1]
 s = io.open(p, encoding="utf-8", newline="").read()
 start = s.index("## 十一、")
 end = s.index("- 主指标：**Δ_ctx")

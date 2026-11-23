@@ -59,18 +59,23 @@ T 错键 2 轮（首字母邻键替换）：
 
 ## 复现
 
+脚本不含绝对路径：仓库根由 `imes.json` 自动定位，中间产物落在
+`cont/work/{corpus,contest}`（已 gitignore，首次运行自动建目录）。
+需要换位置时设环境变量 `CONT_WORK`。
+
 ```
 # 清干净（免管理员）
 scripts\light-reset.cmd
 # F 模式一轮：三子臂
-python scripts\contest_runner.py microsoft_pinyin a corpus\cont_pairs_v2.tsv out_a.tsv
-python scripts\contest_runner.py microsoft_pinyin c corpus\cont_pairs_v2.tsv out_c.tsv
-python scripts\contest_runner.py microsoft_pinyin b corpus\cont_pairs_v2.tsv out_b.tsv
+python scripts\contest_runner.py microsoft_pinyin a cont\work\corpus\cont_pairs_v2.tsv out_a.tsv
+python scripts\contest_runner.py microsoft_pinyin c cont\work\corpus\cont_pairs_v2.tsv out_c.tsv
+python scripts\contest_runner.py microsoft_pinyin b cont\work\corpus\cont_pairs_v2.tsv out_b.tsv
 # M/T 模式（4/2 轮编排）
 python scripts\run_modes.py M 4
 ```
 依赖：windows-ime-bench 引擎 `engine/rime-schema-compare` 的 harness
-（SendInput + Notepad 读回）、Python313（pypinyin/jieba）。
+（SendInput + Notepad 读回）、Python 3（pypinyin/jieba）。`run_modes.py`
+用当前解释器（`sys.executable`），不绑死安装路径。
 
 ## 注意
 

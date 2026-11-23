@@ -1,7 +1,10 @@
+
+from pathlib import Path as _Path
+BENCH_ROOT = next(p for p in _Path(__file__).resolve().parents if (p / "imes.json").exists())
 # Inspect d3pairs sidecar structure.
 import io
 
-p = r"Z:\dev\IME\windows-ime-bench\corpus\d3pairs225.pin.tsv"
+p = str(BENCH_ROOT) + r"\corpus\d3pairs225.pin.tsv"
 lines = []
 for l in io.open(p, encoding="utf-8"):
     l = l.rstrip("\n")

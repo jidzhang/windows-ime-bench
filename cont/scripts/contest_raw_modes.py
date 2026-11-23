@@ -1,9 +1,14 @@
+
+from pathlib import Path as _Path
+import os as _os
+BENCH_ROOT = next(p for p in _Path(__file__).resolve().parents if (p / "imes.json").exists())
+CONT_WORK = _Path(_os.environ.get("CONT_WORK") or (BENCH_ROOT / "cont" / "work"))
 # Raw mode stats without reachability: A/C/B on items where A is wrong & ctx ok.
 import sys
 from pathlib import Path
 
-C = Path(r"F:\work\IME\ms-anatomy\corpus")
-O = Path(r"F:\work\IME\ms-anatomy\contest")
+C = CONT_WORK / "corpus"
+O = CONT_WORK / "contest"
 MODE = sys.argv[1].upper()
 
 

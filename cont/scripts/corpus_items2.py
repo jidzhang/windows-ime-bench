@@ -1,3 +1,8 @@
+
+from pathlib import Path as _Path
+import os as _os
+BENCH_ROOT = next(p for p in _Path(__file__).resolve().parents if (p / "imes.json").exists())
+CONT_WORK = _Path(_os.environ.get("CONT_WORK") or (BENCH_ROOT / "cont" / "work"))
 # Generate items with TRUE word boundaries from d3pairs sidecar.
 # key = full pinyin of W1 + initials of W2; infer split by matching.
 import sys
@@ -5,14 +10,14 @@ import io
 import json
 from pathlib import Path
 
-BENCH = r"Z:\dev\IME\windows-ime-bench\engine\rime-schema-compare"
+BENCH = str(BENCH_ROOT) + r"\engine\rime-schema-compare"
 sys.path.insert(0, BENCH + r"\src")
 from rime_schema_compare.text_pipeline import sentence_to_continuous_pinyin
 
-OUT = Path(r"F:\work\IME\ms-anatomy\corpus")
+OUT = CONT_WORK / "corpus"
 OUT.mkdir(parents=True, exist_ok=True)
-TXT = Path(r"Z:\dev\IME\windows-ime-bench\corpus\d3pairs225.txt")
-PIN = Path(r"Z:\dev\IME\windows-ime-bench\corpus\d3pairs225.pin.tsv")
+TXT = Path(str(BENCH_ROOT) + r"\corpus\d3pairs225.txt")
+PIN = Path(str(BENCH_ROOT) + r"\corpus\d3pairs225.pin.tsv")
 
 
 def load():

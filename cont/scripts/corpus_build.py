@@ -1,3 +1,8 @@
+
+from pathlib import Path as _Path
+import os as _os
+BENCH_ROOT = next(p for p in _Path(__file__).resolve().parents if (p / "imes.json").exists())
+CONT_WORK = _Path(_os.environ.get("CONT_WORK") or (BENCH_ROOT / "cont" / "work"))
 # Continuation corpus builder v2 (2026-11-04).
 # Step 1: parse d3pairs225 into 2-char word chains + pinyin.
 # Step 2: rank1 probe per word on a given IME (commit top-1).
@@ -12,7 +17,7 @@ import time
 import json
 from pathlib import Path
 
-BENCH = r"Z:\dev\IME\windows-ime-bench\engine\rime-schema-compare"
+BENCH = str(BENCH_ROOT) + r"\engine\rime-schema-compare"
 sys.path.insert(0, BENCH + r"\src")
 sys.path.insert(0, BENCH + r"\scripts")
 
@@ -20,9 +25,9 @@ import rime_schema_compare.ms_pinyin_harness as H
 from rime_schema_compare.ms_pinyin_harness import WindowsImeSwitcher, WindowsPinyinImeHarness
 from rime_schema_compare.text_pipeline import sentence_to_continuous_pinyin
 
-OUT = Path(r"F:\work\IME\ms-anatomy\corpus")
+OUT = CONT_WORK / "corpus"
 OUT.mkdir(parents=True, exist_ok=True)
-SRC = Path(r"Z:\dev\IME\windows-ime-bench\corpus\d3pairs225.txt")
+SRC = Path(str(BENCH_ROOT) + r"\corpus\d3pairs225.txt")
 VK_DOWN = 0x28
 
 _orig = H._run_powershell
@@ -82,7 +87,7 @@ def make_harness(ime):
         kw["commit_delay_s"] = 0.30
     h = WindowsPinyinImeHarness(**kw)
     h.start()
-    extra = json.load(open(r"Z:\dev\IME\windows-ime-bench\imes.json", encoding="utf-8"))
+    extra = json.load(open(str(BENCH_ROOT) + r"\imes.json", encoding="utf-8"))
     sw = WindowsImeSwitcher(extra_profiles=extra)
     sw.activate_profile(ime, focus_callback=h.focus_host)
     h.self_check()

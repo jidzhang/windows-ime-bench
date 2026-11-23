@@ -1,19 +1,24 @@
+
+from pathlib import Path as _Path
+import os as _os
+BENCH_ROOT = next(p for p in _Path(__file__).resolve().parents if (p / "imes.json").exists())
+CONT_WORK = _Path(_os.environ.get("CONT_WORK") or (BENCH_ROOT / "cont" / "work"))
 # Build vocabulary from real corpora for ambiguity mining.
 import io
 import sys
 from pathlib import Path
 
-BENCH = r"Z:\dev\IME\windows-ime-bench\engine\rime-schema-compare"
+BENCH = str(BENCH_ROOT) + r"\engine\rime-schema-compare"
 sys.path.insert(0, BENCH + r"\src")
 from rime_schema_compare.text_pipeline import sentence_to_continuous_pinyin
 import jieba
 
-OUT = Path(r"F:\work\IME\ms-anatomy\corpus")
+OUT = CONT_WORK / "corpus"
 OUT.mkdir(parents=True, exist_ok=True)
 SRC = [
-    Path(r"Z:\dev\IME\windows-ime-bench\engine\rime-schema-compare\data\corpus\zhihu120.txt"),
-    Path(r"Z:\dev\IME\windows-ime-bench\corpus\human1023.txt"),
-    Path(r"Z:\dev\IME\windows-ime-bench\corpus\words234.txt"),
+    Path(str(BENCH_ROOT) + r"\engine\rime-schema-compare\data\corpus\zhihu120.txt"),
+    Path(str(BENCH_ROOT) + r"\corpus\human1023.txt"),
+    Path(str(BENCH_ROOT) + r"\corpus\words234.txt"),
 ]
 
 

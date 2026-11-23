@@ -15,6 +15,11 @@ if %ERRORLEVEL% neq 0 (
     exit /b 1
 )
 
+set "PF86=%ProgramFiles(x86)%"
+if not defined PF86 set "PF86=%ProgramFiles%"
+set "SOGOU=%PF86%\SogouInput"
+set "GOOGLE=%PF86%\Google\Google Pinyin 2"
+
 echo ==== 1/4 stop IME background processes (watchdogs/services first) ====
 for %%P in (
     MetasequoiaImeWatchdog.exe MetasequoiaImeServer.exe
@@ -81,7 +86,7 @@ if exist "%SG%\" (
     rd /s /q "%SG%\scd" >nul 2>&1
 )
 rem per-user input history inside version dir (restored fresh by installer)
-for /d %%V in ("C:\Program Files (x86)\SogouInput\1*") do (
+for /d %%V in ("%SOGOU%\1*") do (
     del /f /q "%%V\sgim_InputStr.bin" >nul 2>&1
     del /f /q "%%V\sgim_bigram_serdata.bin.*" >nul 2>&1
 )
@@ -133,15 +138,15 @@ rd /s /q "%ProgramData%\Tencent\QQPinyin\cdict\tmp" >nul 2>&1
 del /f /q "%ProgramData%\Tencent\QQPinyin\cdict\*.qcel" >nul 2>&1
 
 echo   [07] Google Pinyin 2.7 (user dict inside install dir) ...
-for %%U in (TEST SYSTEM) do (
-    del /f /q "C:\Program Files (x86)\Google\Google Pinyin 2\user\%%U\Google\Google Pinyin 2\userdict.00000" >nul 2>&1
-    del /f /q "C:\Program Files (x86)\Google\Google Pinyin 2\user\%%U\Google\Google Pinyin 2\cache.00000" >nul 2>&1
-    del /f /q "C:\Program Files (x86)\Google\Google Pinyin 2\user\%%U\Google\Google Pinyin 2\customtoken.00000" >nul 2>&1
-    del /f /q "C:\Program Files (x86)\Google\Google Pinyin 2\user\%%U\Google\Google Pinyin 2\url.data.00000" >nul 2>&1
-    del /f /q "C:\Program Files (x86)\Google\Google Pinyin 2\user\%%U\Google\Google Pinyin 2\url.index.00000" >nul 2>&1
-    rd /s /q "C:\Program Files (x86)\Google\Google Pinyin 2\user\%%U\Google\Google Pinyin 2\delta" >nul 2>&1
-    rd /s /q "C:\Program Files (x86)\Google\Google Pinyin 2\user\%%U\Google\Google Pinyin 2\Dictionaries" >nul 2>&1
-    rd /s /q "C:\Program Files (x86)\Google\Google Pinyin 2\user\%%U\Google\Google Pinyin 2\Crash" >nul 2>&1
+for %%U in (%USERNAME% SYSTEM) do (
+    del /f /q "%GOOGLE%\user\%%U\Google\Google Pinyin 2\userdict.00000" >nul 2>&1
+    del /f /q "%GOOGLE%\user\%%U\Google\Google Pinyin 2\cache.00000" >nul 2>&1
+    del /f /q "%GOOGLE%\user\%%U\Google\Google Pinyin 2\customtoken.00000" >nul 2>&1
+    del /f /q "%GOOGLE%\user\%%U\Google\Google Pinyin 2\url.data.00000" >nul 2>&1
+    del /f /q "%GOOGLE%\user\%%U\Google\Google Pinyin 2\url.index.00000" >nul 2>&1
+    rd /s /q "%GOOGLE%\user\%%U\Google\Google Pinyin 2\delta" >nul 2>&1
+    rd /s /q "%GOOGLE%\user\%%U\Google\Google Pinyin 2\Dictionaries" >nul 2>&1
+    rd /s /q "%GOOGLE%\user\%%U\Google\Google Pinyin 2\Crash" >nul 2>&1
 )
 
 echo   [08] Doubao IME ...
@@ -178,6 +183,8 @@ del /f /q "%APPDATA%\xime\rime\wubi86_user.dict.yaml" >nul 2>&1
 
 echo   [15] Moqi IME ...
 rd /s /q "%APPDATA%\Moqi\Rime\rime_frost.userdb" >nul 2>&1
+rd /s /q "%APPDATA%\Moqi\Rime\context_reorder.userdb" >nul 2>&1
+del /f /q "%APPDATA%\Moqi\typo_memory.tsv" >nul 2>&1
 del /f /q "%APPDATA%\Moqi\grammar_penalty_cache.json" >nul 2>&1
 del /f /q "%APPDATA%\Moqi\moqi_custom_phrase.txt" >nul 2>&1
 del /f /q "%LOCALAPPDATA%\MoqiIM\Log\*.log" >nul 2>&1
@@ -199,7 +206,7 @@ call :CHECK "%APPDATA%\Microsoft\InputMethod\Chs\ChsPinyinUDL.dat.bak" "MS Pinyi
 call :CHECK "%LL%\SogouPY\sgim_gd_usr.bin" "Sogou user dict"
 rem (x86) paths must NOT go through call :CHECK - CALL re-parses args and
 rem the ")" in (x86) breaks the parser ("was unexpected at this time")
-if exist "C:\Program Files (x86)\SogouInput\16.9.0.5535\sgim_InputStr.bin" (
+if exist "%SOGOU%\16.9.0.5535\sgim_InputStr.bin" (
     echo   [LEFT] Sogou InputStr
     set FAIL=1
 ) else (
@@ -209,7 +216,7 @@ call :CHECK "%LL%\Tencent\WeType\DictDir2\v5" "WeType user dict"
 call :CHECK "%LL%\Baidu\BaiduPinyin\Account\.common\dict\iptdict" "Baidu iptdict"
 call :CHECK "%LL%\iFly Info Tek\iFlyIME\dict\xf_userword.lit" "iFlytek userword"
 call :CHECK "%ProgramData%\Tencent\QQPinyin\users\public\dict\sgim_usr_v3new.bin" "QQPinyin user dict"
-if exist "C:\Program Files (x86)\Google\Google Pinyin 2\user\TEST\Google\Google Pinyin 2\userdict.00000" (
+if exist "%GOOGLE%\user\%USERNAME%\Google\Google Pinyin 2\userdict.00000" (
     echo   [LEFT] Google userdict
     set FAIL=1
 ) else (
@@ -223,6 +230,8 @@ call :CHECK "%APPDATA%\WindInput\data\pinyin\temp.dict.yaml" "WindInput temp dic
 call :CHECK "%APPDATA%\Qingjian\user-words.tsv" "Qingjian user tsv"
 call :CHECK "%APPDATA%\xime\rime\pinyin_simp.userdb" "Xime userdb"
 call :CHECK "%APPDATA%\Moqi\Rime\rime_frost.userdb" "Moqi userdb"
+call :CHECK "%APPDATA%\Moqi\Rime\context_reorder.userdb" "Moqi ctx-reorder userdb"
+call :CHECK "%APPDATA%\Moqi\typo_memory.tsv" "Moqi typo memory"
 call :CHECK "%LL%\unispim6\wordlib\user.uwl" "Huayu user.uwl"
 call :CHECK "%LL%\PalmInput\DB\Palminput.db" "PalmInput db"
 

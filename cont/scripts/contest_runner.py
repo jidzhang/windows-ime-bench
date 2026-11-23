@@ -1,3 +1,6 @@
+
+from pathlib import Path as _Path
+BENCH_ROOT = next(p for p in _Path(__file__).resolve().parents if (p / "imes.json").exists())
 # A/C/B continuation contest runner.
 # Usage: python contest_runner.py <ime_key> <arm:a|c|b> <corpus.tsv> <out.tsv> [limit]
 # Arms:
@@ -9,7 +12,7 @@ import time
 import json
 from pathlib import Path
 
-BENCH = r"Z:\dev\IME\windows-ime-bench\engine\rime-schema-compare"
+BENCH = str(BENCH_ROOT) + r"\engine\rime-schema-compare"
 sys.path.insert(0, BENCH + r"\src")
 sys.path.insert(0, BENCH + r"\scripts")
 
@@ -53,7 +56,7 @@ def main():
         kw["commit_delay_s"] = 0.30
     h = WindowsPinyinImeHarness(**kw)
     h.start()
-    extra = json.load(open(r"Z:\dev\IME\windows-ime-bench\imes.json", encoding="utf-8"))
+    extra = json.load(open(str(BENCH_ROOT) + r"\imes.json", encoding="utf-8"))
     sw = WindowsImeSwitcher(extra_profiles=extra)
     sw.activate_profile(ime, focus_callback=h.focus_host)
     h.self_check()

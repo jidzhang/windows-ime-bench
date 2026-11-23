@@ -20,7 +20,11 @@ taskkill /IM MoqiIME.exe     /F >nul 2>&1
 timeout /t 2 /nobreak >nul
 
 echo ==== 2/4 silent uninstall ====
-set "UNINST=C:\Program Files (x86)\MoqiIM\unins000.exe"
+set "INSTDIR=%ProgramFiles(x86)%\MoqiIM"
+if not defined ProgramFiles(x86) set "INSTDIR=%ProgramFiles%\MoqiIM"
+set "MQ_ROAM=%APPDATA%\Moqi"
+set "MQ_LOCAL=%LOCALAPPDATA%\MoqiIM"
+set "UNINST=%INSTDIR%\unins000.exe"
 if exist "%UNINST%" (
     "%UNINST%" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
     echo uninstaller exit code %ERRORLEVEL%
@@ -29,21 +33,21 @@ if exist "%UNINST%" (
 )
 
 echo ==== 3/4 wipe leftover directories ====
-if exist "C:\Program Files (x86)\MoqiIM" rd /s /q "C:\Program Files (x86)\MoqiIM" 2>nul
-if exist "C:\Users\TEST\AppData\Roaming\Moqi" rd /s /q "C:\Users\TEST\AppData\Roaming\Moqi" 2>nul
-if exist "C:\Users\TEST\AppData\Local\MoqiIM" rd /s /q "C:\Users\TEST\AppData\Local\MoqiIM" 2>nul
+if exist "%INSTDIR%" rd /s /q "%INSTDIR%" 2>nul
+if exist "%MQ_ROAM%" rd /s /q "%MQ_ROAM%" 2>nul
+if exist "%MQ_LOCAL%" rd /s /q "%MQ_LOCAL%" 2>nul
 
 echo ==== 4/4 verify ====
 set CLEAN=YES
-if exist "C:\Program Files (x86)\MoqiIM" (
+if exist "%INSTDIR%" (
     echo   [DIR] Program Files\MoqiIM still present
     set CLEAN=NO
 )
-if exist "C:\Users\TEST\AppData\Roaming\Moqi" (
+if exist "%MQ_ROAM%" (
     echo   [DIR] Roaming\Moqi still present
     set CLEAN=NO
 )
-if exist "C:\Users\TEST\AppData\Local\MoqiIM" (
+if exist "%MQ_LOCAL%" (
     echo   [DIR] Local\MoqiIM still present
     set CLEAN=NO
 )

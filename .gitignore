@@ -2,3 +2,4 @@ engine/
 results/run/
 *.pyc
 __pycache__/
+cont/work/

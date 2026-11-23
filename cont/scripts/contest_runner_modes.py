@@ -1,3 +1,6 @@
+
+from pathlib import Path as _Path
+BENCH_ROOT = next(p for p in _Path(__file__).resolve().parents if (p / "imes.json").exists())
 # A/C/B contest runner with input modes: F full, M mixed (ctx full + target
 # initials), J all initials, T full + target first-letter neighbor typo.
 # Usage: python contest_runner_modes.py <ime> <arm:a|c|b> <mode:F|M|J|T> <corpus> <out> [limit]
@@ -8,7 +11,7 @@ import ctypes
 from ctypes import wintypes
 from pathlib import Path
 
-BENCH = r"Z:\dev\IME\windows-ime-bench\engine\rime-schema-compare"
+BENCH = str(BENCH_ROOT) + r"\engine\rime-schema-compare"
 sys.path.insert(0, BENCH + r"\src")
 sys.path.insert(0, BENCH + r"\scripts")
 
@@ -135,7 +138,7 @@ def main():
         time.sleep(0.03)
 
     h._focus_host = strong_focus
-    extra = json.load(open(r"Z:\dev\IME\windows-ime-bench\imes.json", encoding="utf-8"))
+    extra = json.load(open(str(BENCH_ROOT) + r"\imes.json", encoding="utf-8"))
     sw = WindowsImeSwitcher(extra_profiles=extra)
     sw.activate_profile(ime, focus_callback=h.focus_host)
     h.self_check()

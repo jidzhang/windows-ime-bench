@@ -1,3 +1,8 @@
+
+from pathlib import Path as _Path
+import os as _os
+BENCH_ROOT = next(p for p in _Path(__file__).resolve().parents if (p / "imes.json").exists())
+CONT_WORK = _Path(_os.environ.get("CONT_WORK") or (BENCH_ROOT / "cont" / "work"))
 # Build context chains for ambiguous target words from real sentences.
 # Usage: python gen_contexts.py <ambiguous.tsv> <out.tsv>
 # ambiguous.tsv: word<TAB>pinyin (or rank1 output with header word/pinyin/...)
@@ -6,16 +11,16 @@ import sys
 from pathlib import Path
 from collections import defaultdict
 
-BENCH = r"Z:\dev\IME\windows-ime-bench\engine\rime-schema-compare"
+BENCH = str(BENCH_ROOT) + r"\engine\rime-schema-compare"
 sys.path.insert(0, BENCH + r"\src")
 from rime_schema_compare.text_pipeline import sentence_to_continuous_pinyin
 import jieba
 
-OUT = Path(r"F:\work\IME\ms-anatomy\corpus")
+OUT = CONT_WORK / "corpus"
 SRC = [
-    Path(r"Z:\dev\IME\windows-ime-bench\engine\rime-schema-compare\data\corpus\zhihu120.txt"),
-    Path(r"Z:\dev\IME\windows-ime-bench\corpus\human1023.txt"),
-    Path(r"Z:\dev\IME\google-input-tools\reference\corpus\eval-zhihu-3466.txt"),
+    Path(str(BENCH_ROOT) + r"\engine\rime-schema-compare\data\corpus\zhihu120.txt"),
+    Path(str(BENCH_ROOT) + r"\corpus\human1023.txt"),
+    Path(_os.environ.get("GOOGLE_CORPUS") or (BENCH_ROOT / "corpus" / "eval-zhihu-3466.txt")),
 ]
 
 

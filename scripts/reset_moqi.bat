@@ -36,7 +36,9 @@ if exist "%APPDATA%\Moqi\grammar_penalty_cache.json" (
     set OK=NO
 )
 if "%OK%"=="YES" (
-    start "" "C:\Program Files (x86)\MoqiIM\MoqiLaunch.exe"
+    set "MQ_INST=%ProgramFiles(x86)%\MoqiIM"
+    if not defined ProgramFiles(x86) set "MQ_INST=%ProgramFiles%\MoqiIM"
+    if exist "%MQ_INST%\MoqiLaunch.exe" start "" "%MQ_INST%\MoqiLaunch.exe"
     echo.
     echo ==== CLEAN. Backend restarting; wait ~30s before benchmark. ====
     echo ==== Gram files in Roaming are KEPT ^(wanxiang stays active^). ====

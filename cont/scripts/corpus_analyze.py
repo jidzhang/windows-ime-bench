@@ -1,3 +1,8 @@
+
+from pathlib import Path as _Path
+import os as _os
+BENCH_ROOT = next(p for p in _Path(__file__).resolve().parents if (p / "imes.json").exists())
+CONT_WORK = _Path(_os.environ.get("CONT_WORK") or (BENCH_ROOT / "cont" / "work"))
 # Corpus v2 selection analysis (2-word pairs from d3pairs225 sidecar).
 # step1: rank1 results -> candidates.tsv (w1 stable in both, w2 ambiguous in
 #        at least one IME).
@@ -5,7 +10,7 @@
 import sys
 from pathlib import Path
 
-OUT = Path(r"F:\work\IME\ms-anatomy\corpus")
+OUT = CONT_WORK / "corpus"
 
 
 def load_items():
